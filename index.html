@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Основы смартфона - Обучение</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header with auth -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Основы смартфона</span>
+                </div>
+                
+                <div class="auth-section">
+                    <div id="user-info" class="user-info hidden">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="username-display">Пользователь</span>
+                        <span id="admin-badge" class="admin-badge hidden">Админ</span>
+                        <button id="logout-btn">Выйти</button>
+                        <button id="admin-panel-btn" class="btn-admin hidden">Панель администратора</button>
+                    </div>
+                    
+                    <div id="auth-form" class="auth-form">
+                        <input type="text" id="login-username" placeholder="Имя пользователя или email">
+                        <input type="password" id="login-password" placeholder="Пароль">
+                        <button id="login-btn">Войти</button>
+                        <button id="register-btn">Регистрация</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- Admin Panel (hidden by default) -->
+        <div id="admin-panel" class="admin-panel hidden">
+            <h2><i class="fas fa-crown"></i> Панель администратора</h2>
+            
+            <div class="admin-section">
+                <h3><i class="fas fa-users"></i> Пользователи системы</h3>
+                <div class="admin-users-list" id="admin-users-list">
+                    <!-- Список пользователей будет загружен здесь -->
+                </div>
+            </div>
+            
+            <div class="admin-section">
+                <h3><i class="fas fa-book"></i> Управление контентом</h3>
+                <div class="admin-controls-buttons">
+                    <button class="btn btn-admin" id="edit-beginner-lessons-btn">Редактировать уроки начального уровня</button>
+                    <button class="btn btn-admin" id="edit-advanced-lessons-btn">Редактировать уроки продвинутого уровня</button>
+                    <button class="btn btn-admin" id="edit-test1-btn">Редактировать тест начального уровня</button>
+                    <button class="btn btn-admin" id="edit-test2-btn">Редактировать тест продвинутого уровня</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Progress info -->
+        <div class="progress-info">
+            <div class="progress-item" id="progress-beginner">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Начальный уровень</span>
+            </div>
+            <div class="progress-item locked" id="progress-advanced">
+                <i class="fas fa-lock"></i>
+                <span>Продвинутый уровень</span>
+            </div>
+            <div class="progress-item locked" id="progress-certificate">
+                <i class="fas fa-award"></i>
+                <span>Получение грамоты</span>
+            </div>
+        </div>
+        
+        <!-- Main content -->
+        <div class="main-content">
+            <div>
+                <!-- Intro section -->
+                <section class="intro-section">
+                    <h1 id="site-title">Добро пожаловать на сайт "Основы смартфона"!</h1>
+                    <p id="site-description">Наш сайт создан специально для тех, кто только начинает осваивать современные смартфоны. Мы поможем вам понять основные принципы работы с мобильными устройствами, начиная с самых азов. Здесь вы найдете простые и понятные инструкции, которые помогут вам уверенно пользоваться своим смартфоном в повседневной жизни.</p>
+                    <p id="site-description-2">Для начала обучения зарегистрируйтесь на сайте и начните с уроков начального уровня. После прохождения уроков и успешной сдачи теста вы получите грамоту за базовый уровень и доступ к продвинутым материалам. Пройдя продвинутые уроки и тест, вы получите грамоту за повышенный уровень.</p>
+                </section>
+                
+                <!-- Certificates section -->
+                <section class="certificates-section" id="certificates-section">
+                    <h2><i class="fas fa-award"></i> Мои грамоты</h2>
+                    <div class="certificates-list" id="certificates-list">
+                        <!-- Сертификаты будут загружены динамически -->
+                    </div>
+                </section>
+                
+                <!-- Sections -->
+                <div class="sections-container">
+                    <!-- Beginner section -->
+                    <section class="section-card" id="beginner-section">
+                        <h2><i class="fas fa-graduation-cap"></i> Для начинающих</h2>
+                        <p>Этот раздел предназначен для тех, кто только начинает знакомство со смартфоном.</p>
+                        <ul id="beginner-lessons-list">
+                            <!-- Уроки будут загружены динамически -->
+                        </ul>
+                        
+                        <div class="lesson-status" id="beginner-lesson-status">
+                            <i class="fas fa-play-circle not-completed"></i>
+                            <span>Уроки начального уровня не пройдены</span>
+                        </div>
+                        
+                        <button class="btn" id="beginner-lesson-btn">Изучить уроки начального уровня</button>
+                        
+                        <div class="lesson-status hidden" id="beginner-test-status" style="margin-top: 15px;">
+                            <i class="fas fa-question-circle not-completed"></i>
+                            <span>Тест начального уровня не пройден</span>
+                        </div>
+                        
+                        <button class="btn btn-success hidden" id="beginner-test-btn" style="margin-top: 10px;">Пройти тест начального уровня</button>
+                    </section>
+                    
+                    <!-- Advanced section -->
+                    <section class="section-card locked" id="advanced-section">
+                        <h2><i class="fas fa-chart-line"></i> Для опытных пользователей</h2>
+                        <p>Расширенные возможности смартфона для тех, кто освоил базовые функции.</p>
+                        <ul id="advanced-lessons-list">
+                            <!-- Уроки будут загружены динамически -->
+                        </ul>
+                        
+                        <div class="lesson-status hidden" id="advanced-lesson-status">
+                            <i class="fas fa-play-circle not-completed"></i>
+                            <span>Уроки продвинутого уровня не пройдены</span>
+                        </div>
+                        
+                        <button class="btn hidden" id="advanced-lesson-btn">Изучить уроки продвинутого уровня</button>
+                        
+                        <div class="lesson-status hidden" id="advanced-test-status" style="margin-top: 15px;">
+                            <i class="fas fa-question-circle not-completed"></i>
+                            <span>Тест продвинутого уровня не пройден</span>
+                        </div>
+                        
+                        <button class="btn btn-success hidden" id="advanced-test-btn" style="margin-top: 10px;">Пройти тест продвинутого уровня</button>
+                        
+                        <div class="lock-overlay" id="advanced-lock">
+                            <i class="fas fa-lock"></i>
+                            <p>Этот раздел заблокирован</p>
+                            <p>Для доступа необходимо пройти уроки и тест начального уровня</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            
+            <!-- Chatbot section -->
+            <section class="chatbot-section">
+                <div class="chatbot-header">
+                    <i class="fas fa-robot"></i>
+                    <h3>Помощник по обучению</h3>
+                </div>
+                
+                <div class="chatbot-body" id="chatbot-messages">
+                    <div class="chat-message bot-message">
+                        <div class="message-content">
+                            Здравствуйте! Я ваш помощник по обучению основам смартфона. Выберите вопрос из меню ниже, и я с радостью на него отвечу!
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-questions">
+                    <h4>Часто задаваемые вопросы:</h4>
+                    <div class="question-buttons">
+                        <button class="question-btn" data-question="about">О чем этот сайт?</button>
+                        <button class="question-btn" data-question="beginner">Что входит в начальный уровень?</button>
+                        <button class="question-btn" data-question="advanced">Как получить доступ к продвинутому уровню?</button>
+                        <button class="question-btn" data-question="test1">Как пройти тест начального уровня?</button>
+                        <button class="question-btn" data-question="test2">Как получить грамоту?</button>
+                        <button class="question-btn" data-question="register">Как зарегистрироваться?</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <!-- Модальные окна (сохраняются как в оригинале) -->
+    <!-- Beginner Lesson Modal, Advanced Lesson Modal, Edit Lessons Modal, Edit Test Modal, Test modals, Certificate modals -->
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>© 2026 "Основы смартфона" - Образовательный проект для всех возрастов</p>
+            <p>Сайт создан для помощи в освоении современных мобильных технологий</p>
+        </div>
+    </footer>
+    
+    <script src="js/app.js"></script>
+</body>
+</html>

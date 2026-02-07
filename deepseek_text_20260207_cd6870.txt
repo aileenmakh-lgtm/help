@@ -1,0 +1,44 @@
+smartphone-tutorial/
+├── server/
+│   ├── src/
+│   │   ├── controllers/
+│   │   │   ├── authController.js
+│   │   │   ├── lessonsController.js
+│   │   │   ├── testsController.js
+│   │   │   └── certificatesController.js
+│   │   ├── models/
+│   │   │   ├── User.js
+│   │   │   ├── Lesson.js
+│   │   │   ├── Test.js
+│   │   │   └── Certificate.js
+│   │   ├── routes/
+│   │   │   ├── authRoutes.js
+│   │   │   ├── lessonRoutes.js
+│   │   │   ├── testRoutes.js
+│   │   │   └── certificateRoutes.js
+│   │   ├── services/
+│   │   │   ├── githubService.js
+│   │   │   ├── authService.js
+│   │   │   └── storageService.js
+│   │   ├── middleware/
+│   │   │   ├── authMiddleware.js
+│   │   │   └── validationMiddleware.js
+│   │   ├── config/
+│   │   │   └── githubConfig.js
+│   │   └── app.js
+│   ├── package.json
+│   └── .env
+├── client/
+│   ├── index.html          # Текущий HTML файл (будет модифицирован)
+│   ├── css/
+│   │   └── style.css       # Вынесенные стили
+│   └── js/
+│       └── app.js          # Вынесенный JavaScript
+├── data/
+│   ├── users.json          # Данные пользователей
+│   ├── lessons.json        # Данные уроков
+│   ├── tests.json          # Данные тестов
+│   └── certificates.json   # Данные сертификатов
+├── .gitignore
+├── README.md
+└── package.json
